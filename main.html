@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuyGenie Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box; 
+        }
+        
+        .page-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+        }
+        
+        .nav-item {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-item.active::after,
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        .search-bar {
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .deal-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .cart-count {
+            animation: bounce 0.5s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white min-h-full">
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="text-2xl font-bold text-blue-600">BuyGenie</div>
+                    <div class="hidden md:flex space-x-6">
+                        <button onclick="showPage('home')" class="nav-item px-3 py-2 text-gray-700 hover:text-blue-600 font-medium active">Home</button>
+                        <button onclick="showPage('products')" class="nav-item px-3 py-2 text-gray-700 hover:text-blue-600 font-medium">Products</button>
+                        <button onclick="showPage('cart')" class="nav-item px-3 py-2 text-gray-700 hover:text-blue-600 font-medium relative">
+                            Add to Cart
+                            <span id="cartCount" class="absolute -top-2 -right-2 bg-blue-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search products..." class="search-bar w-64 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:border-blue-500">
+                        <button class="absolute right-3 top-2.5 text-gray-400 hover:text-blue-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-all duration-300 hover:shadow-lg">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Home Page -->
+        <div id="homePage" class="page-content fade-in">
+            <div class="mb-8">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">Welcome back to BuyGenie!</h1>
+                <p class="text-gray-600">Discover amazing deals and find everything you need</p>
+            </div>
+
+            <!-- Current Deals Section -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">🔥 Hot Deals Today</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl p-6 text-white relative overflow-hidden">
+                        <div class="deal-badge absolute top-4 right-4 bg-yellow-400 text-blue-800 px-3 py-1 rounded-full text-sm font-bold">50% OFF</div>
+                        <h3 class="text-xl font-bold mb-2">Electronics Sale</h3>
+                        <p class="mb-4">Latest smartphones, laptops & more</p>
+                        <button onclick="showPage('products')" class="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">Shop Now</button>
+                    </div>
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl p-6 text-white relative overflow-hidden">
+                        <div class="deal-badge absolute top-4 right-4 bg-yellow-400 text-purple-800 px-3 py-1 rounded-full text-sm font-bold">30% OFF</div>
+                        <h3 class="text-xl font-bold mb-2">Fashion Week</h3>
+                        <p class="mb-4">Trendy clothes & accessories</p>
+                        <button onclick="showPage('products')" class="bg-white text-purple-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">Shop Now</button>
+                    </div>
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-xl p-6 text-white relative overflow-hidden">
+                        <div class="deal-badge absolute top-4 right-4 bg-yellow-400 text-green-800 px-3 py-1 rounded-full text-sm font-bold">FREE SHIP</div>
+                        <h3 class="text-xl font-bold mb-2">Home & Garden</h3>
+                        <p class="mb-4">Everything for your home</p>
+                        <button onclick="showPage('products')" class="bg-white text-green-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">Shop Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="mb-12">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                        <div class="text-3xl font-bold text-blue-600 mb-2">10K+</div>
+                        <div class="text-gray-600">Products</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                        <div class="text-3xl font-bold text-green-600 mb-2">24/7</div>
+                        <div class="text-gray-600">Support</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                        <div class="text-3xl font-bold text-purple-600 mb-2">Free</div>
+                        <div class="text-gray-600">Shipping</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                        <div class="text-3xl font-bold text-orange-600 mb-2">30 Day</div>
+                        <div class="text-gray-600">Returns</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Categories -->
+            <section>
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Shop by Category</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button onclick="showPage('products')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center group">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">📱</div>
+                        <div class="font-semibold text-gray-800">Electronics</div>
+                    </button>
+                    <button onclick="showPage('products')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center group">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">👕</div>
+                        <div class="font-semibold text-gray-800">Fashion</div>
+                    </button>
+                    <button onclick="showPage('products')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center group">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">🏠</div>
+                        <div class="font-semibold text-gray-800">Home</div>
+                    </button>
+                    <button onclick="showPage('products')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center group">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">🎮</div>
+                        <div class="font-semibold text-gray-800">Gaming</div>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Products Page -->
+        <div id="productsPage" class="page-content hidden">
+            <div class="mb-8">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">Our Products</h1>
+                <p class="text-gray-600">Discover our amazing collection</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                        <span class="text-6xl">📱</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Smartphone Pro</h3>
+                        <p class="text-gray-600 mb-4">Latest flagship with amazing features</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$699</span>
+                            <button onclick="addToCart('Smartphone Pro', 699)" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center">
+                        <span class="text-6xl">💻</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Gaming Laptop</h3>
+                        <p class="text-gray-600 mb-4">High-performance gaming machine</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$1299</span>
+                            <button onclick="addToCart('Gaming Laptop', 1299)" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center">
+                        <span class="text-6xl">🎧</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Wireless Headphones</h3>
+                        <p class="text-gray-600 mb-4">Premium sound quality</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$199</span>
+                            <button onclick="addToCart('Wireless Headphones', 199)" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center">
+                        <span class="text-6xl">⌚</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Smart Watch</h3>
+                        <p class="text-gray-600 mb-4">Track your fitness and stay connected</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$299</span>
+                            <button onclick="addToCart('Smart Watch', 299)" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center">
+                        <span class="text-6xl">👕</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Designer T-Shirt</h3>
+                        <p class="text-gray-600 mb-4">Comfortable and stylish</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$49</span>
+                            <button onclick="addToCart('Designer T-Shirt', 49)" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-yellow-100 to-yellow-200 flex items-center justify-center">
+                        <span class="text-6xl">👟</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Running Shoes</h3>
+                        <p class="text-gray-600 mb-4">Perfect for your daily runs</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$129</span>
+                            <button onclick="addToCart('Running Shoes', 129)" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cartPage" class="page-content hidden">
+            <div class="mb-8">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">Shopping Cart</h1>
+                <p class="text-gray-600">Review your selected items</p>
+            </div>
+
+            <div id="cartItems" class="space-y-4 mb-8">
+                <div class="text-center py-12 text-gray-500">
+                    <div class="text-6xl mb-4">🛒</div>
+                    <p class="text-xl">Your cart is empty</p>
+                    <p class="mb-6">Add some products to get started!</p>
+                    <button onclick="showPage('products')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-colors">Browse Products</button>
+                </div>
+            </div>
+
+            <div id="cartSummary" class="hidden bg-white rounded-xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4">Order Summary</h3>
+                <div class="flex justify-between items-center text-lg font-bold">
+                    <span>Total: </span>
+                    <span id="cartTotal" class="text-blue-600">$0</span>
+                </div>
+                <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg mt-4 transition-colors">Proceed to Checkout</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let cart = [];
+        let currentPage = 'home';
+
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(p => {
+                p.classList.add('hidden');
+                p.classList.remove('fade-in');
+            });
+
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected page
+            const pageElement = document.getElementById(page + 'Page');
+            if (pageElement) {
+                setTimeout(() => {
+                    pageElement.classList.remove('hidden');
+                    pageElement.classList.add('fade-in');
+                }, 100);
+            }
+
+            // Update active nav item
+            event.target.classList.add('active');
+            currentPage = page;
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartCount();
+            updateCartDisplay();
+            
+            // Show success message
+            showNotification(`${name} added to cart!`);
+        }
+
+        function updateCartCount() {
+            const countElement = document.getElementById('cartCount');
+            countElement.textContent = cart.length;
+            countElement.classList.add('cart-count');
+            setTimeout(() => countElement.classList.remove('cart-count'), 500);
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <div class="text-6xl mb-4">🛒</div>
+                        <p class="text-xl">Your cart is empty</p>
+                        <p class="mb-6">Add some products to get started!</p>
+                        <button onclick="showPage('products')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-colors">Browse Products</button>
+                    </div>
+                `;
+                cartSummary.classList.add('hidden');
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="bg-white rounded-xl p-6 shadow-lg flex justify-between items-center">
+                        <div>
+                            <h3 class="font-bold text-lg">${item.name}</h3>
+                            <p class="text-blue-600 font-semibold">$${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">Remove</button>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                document.getElementById('cartTotal').textContent = `$${total}`;
+                cartSummary.classList.remove('hidden');
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            updateCartDisplay();
+            showNotification('Item removed from cart');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        function logout() {
+            showNotification('Logged out successfully!');
+            setTimeout(() => {
+                window.location.reload();
+            }, 1500);
+        }
+
+        // Search functionality
+        document.querySelector('.search-bar').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            if (currentPage === 'products') {
+                const productCards = document.querySelectorAll('.product-card');
+                productCards.forEach(card => {
+                    const productName = card.querySelector('h3').textContent.toLowerCase();
+                    if (productName.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992c0766c66e7ed0',t:'MTc2MTE2NzkyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
